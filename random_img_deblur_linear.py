@@ -11,9 +11,9 @@ from pupil_apriltags import Detector
 folder = 'BlurredAprilTags/'
 comp_image = 'Horiz2.png'
 blur_type = 'horizontal'                  # 'horizontal', 'vertical', or 'diagonal'
-motion_pixels = 20
-K = 0.1                                # Wiener SNR
-iterations = 2                          # Richardson-Lucy iterations
+motion_pixels = 120
+K = 0.002                                # Wiener SNR
+iterations = 50                          # Richardson-Lucy iterations
 
 # Helper Functions
 def deblur_image(img, motion_pixels, K):
