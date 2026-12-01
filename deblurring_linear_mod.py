@@ -9,7 +9,7 @@ from pupil_apriltags import Detector
 from file_eval import eval_image
 
 # Define Parameters
-folder = 'Project/AprilTag/BlurredAprilTags/'
+folder = 'AprilTag/BlurredAprilTags/'
 comp_image = 'horizontal_32pixel.png'
 ref = imread(folder + 'horizontal_0pixel.png', as_gray=True)
 blur_type = 'horizontal'                  # 'horizontal', 'vertical', or 'diagonal'

@@ -10,10 +10,10 @@ from pupil_apriltags import Detector
 from file_eval import eval_image
 
 # Define Parameters
-folder = 'Project/AprilTag/BlurredAprilTags/'
-comp_image = 'diagonal_32pixel.png'
-ref = imread(folder + 'diagonal_0pixel.png', as_gray=True)
-blur_type = 'diagonal'                  # 'horizontal', 'vertical', or 'diagonal'
+folder = 'AprilTag/BlurredAprilTags/'
+comp_image = 'horizontal_32pixel.png'
+ref = imread(folder + 'horizontal_0pixel.png', as_gray=True)
+blur_type = 'horizontal'                # 'horizontal', 'vertical', or 'diagonal'
 motion_pixels = 32
 sigma = list(range(0, 28, 2))            # Noise stddev
 K = 0.005                                # Wiener SNR
@@ -136,13 +136,13 @@ ax[0].imshow(ref, cmap='gray', vmin=0, vmax=255)
 ax[0].set_title('Original')
 
 ax[1].imshow(img_n, cmap='gray', vmin=0, vmax=255)
-ax[1].set_title('Blurred')
+ax[1].set_title(f'Blurred\nPSNR: {psnr_b:.2f} dB\nSSIM: {ssim_b:.4f}')
 
 ax[2].imshow(restoredW, cmap='gray', vmin=0, vmax=255)
-ax[2].set_title('Wiener Restored')
+ax[2].set_title(f'Wiener Restored\nPSNR: {psnr_w:.2f} dB\nSSIM: {ssim_w:.4f}')
 
 ax[3].imshow(restoredRL, cmap='gray', vmin=0, vmax=255)
-ax[3].set_title('Richardson-Lucy Restored')
+ax[3].set_title(f'Richardson-Lucy Restored\nPSNR: {psnr_rl:.2f} dB\nSSIM: {ssim_rl:.4f}')
 
 for a in ax:
     a.axis('off')
