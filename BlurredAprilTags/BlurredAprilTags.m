@@ -17,7 +17,7 @@ tag = [
     1 1 1 1 1 1 1 1 1 1 1 1 
     1 1 1 1 1 1 1 1 1 1 1 1 ];
 
-lengthOfMotions = [0 16 32];
+lengthOfMotions = [0 8 16 32 48 64 96 128];
 rotateAngles = [6 12 24]; 
 
 
@@ -29,10 +29,6 @@ tagImage = uint8(repelem(tag, pixelspercell, pixelspercell) * 255);
 numSamples = 21;
 
 % Horizontal linear blur
-subplot(5,4,1);
-imshow(tagImage);
-title('Original Tag');
-
 for i = 1:length(lengthOfMotions)
     dist = lengthOfMotions(i);
     blurred = zeros(size(tagImage));
@@ -41,16 +37,10 @@ for i = 1:length(lengthOfMotions)
         blurred = blurred + double(shifted); % add shifted image to running total
     end
     blurred = uint8(blurred/numSamples); % average out shifted images creating blur
-    subplot(5,4,i+1);
-    imshow(blurred);
-    title("Horizontal " + num2str(dist) + " pixles");
     imwrite(blurred, "horizontal_" + num2str(dist) + "pixel.png");
 end
 
 % Vertical linear blur (same as horizontal just different shift direction [0 shift])
-subplot(5,4,5);
-imshow(tagImage);
-title('Original Tag');
 
 for i = 1:length(lengthOfMotions)
     dist = lengthOfMotions(i);
@@ -60,16 +50,10 @@ for i = 1:length(lengthOfMotions)
         blurred = blurred + double(shifted); % add shifted image to running total
     end
     blurred = uint8(blurred/numSamples); % average out shifted images creating blur
-    subplot(5,4,i+5);
-    imshow(blurred);
-    title("Vertical " + num2str(dist) + " pixles");
     imwrite(blurred, "vertical_" + num2str(dist) + "pixel.png");
 end
 
 % Diagonal linear blur (same as horizontal just different shift direction [shift shift])
-subplot(5,4,9);
-imshow(tagImage);
-title('Original Tag');
 
 for i = 1:length(lengthOfMotions)
     dist = lengthOfMotions(i);
@@ -79,18 +63,11 @@ for i = 1:length(lengthOfMotions)
         blurred = blurred + double(shifted); % add shifted image to running total
     end
     blurred = uint8(blurred/numSamples); % average out shifted images creating blur
-    subplot(5,4,i+9);
-    imshow(blurred);
-    title("Diagonal " + num2str(dist) + " pixles");
     imwrite(blurred, "diagonal_" + num2str(dist) + "pixel.png");
 end
 
 
 % Opposite Diagonal linear blur (same as horizontal just different shift direction [shift -shift])
-subplot(5,4,13);
-imshow(tagImage);
-title('Original Tag');
-
 for i = 1:length(lengthOfMotions)
     dist = lengthOfMotions(i);
     blurred = zeros(size(tagImage));
@@ -99,16 +76,11 @@ for i = 1:length(lengthOfMotions)
         blurred = blurred + double(shifted); % add shifted image to running total
     end
     blurred = uint8(blurred/numSamples); % average out shifted images creating blur
-    subplot(5,4,i+13);
-    imshow(blurred);
-    title("Opp Diagonal " + num2str(dist) + " pixles");
     imwrite(blurred, "opp_diagonal_" + num2str(dist) + "pixel.png");
 end
 
 % Rotational motion blur
-subplot(5, 4, 17);
-imshow(tagImage);
-title('Original Tag');
+
 for i = 1:length(rotateAngles)
     angle = rotateAngles(i);
     blurred = zeros(size(tagImage));
@@ -119,9 +91,6 @@ for i = 1:length(rotateAngles)
 
     end
     blurred = uint8(blurred/numSamples); % average out shifted images creating blur
-    subplot(5,4,i+17);
-    imshow(blurred);
-    title("CCW Rotation " + num2str(angle) + " Degree Blur");
     imwrite(blurred, "rotation_CCW_" + num2str(angle) + "deg.png");
 end
 

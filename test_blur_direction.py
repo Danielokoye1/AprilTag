@@ -9,7 +9,7 @@ from pupil_apriltags import Detector
 
 # Define Parameters
 folder = 'AprilTag/BlurredAprilTags/'
-comp_image = 'Diagonal_32pixel.png'
+comp_image = 'vertical_32pixel.png'
 motion_pixels = 32
 K = 0.002                                # Wiener SNR
 iterations = 20                          # Richardson-Lucy iterations

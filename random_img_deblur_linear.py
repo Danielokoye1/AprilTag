@@ -8,12 +8,12 @@ from skimage.restoration import richardson_lucy
 from pupil_apriltags import Detector
 
 # Define Parameters
-folder = 'BlurredAprilTags/'
-comp_image = 'Horiz2.png'
+folder = 'AprilTag/BlurredAprilTags/'
+comp_image = 'lightVertical.png'
 blur_type = 'horizontal'                  # 'horizontal', 'vertical', or 'diagonal'
-motion_pixels = 120
-K = 0.002                                # Wiener SNR
-iterations = 50                          # Richardson-Lucy iterations
+motion_pixels = 32
+K = 0.01                                # Wiener SNR
+iterations = 15                          # Richardson-Lucy iterations
 
 # Helper Functions
 def deblur_image(img, motion_pixels, K):
@@ -70,9 +70,9 @@ fig, ax = plt.subplots(1, 3, figsize=(15, 5), num=1)
 ax[0].imshow(img, cmap='gray', vmin=0, vmax=255)
 ax[0].set_title('Blurred Image')
 ax[1].imshow(restoredW, cmap='gray', vmin=0, vmax=255)
-ax[1].set_title('Wiener Restored')
+ax[1].set_title('Wiener Restored (' + str(motion_pixels) + ' px, ' + str(K) + ' SNR)')
 ax[2].imshow(restoredRL, cmap='gray', vmin=0, vmax=255)
-ax[2].set_title('Richardson-Lucy Restored')
+ax[2].set_title('Richardson-Lucy Restored (' + str(motion_pixels) + ' px, ' + str(iterations) + ' iterations)')
 for a in ax:
     a.axis('off')
 plt.tight_layout()
