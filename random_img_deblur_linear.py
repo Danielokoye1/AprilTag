@@ -10,7 +10,7 @@ from pupil_apriltags import Detector
 # Define Parameters
 folder = 'AprilTag/BlurredAprilTags/'
 comp_image = 'lightVertical.png'
-blur_type = 'horizontal'                  # 'horizontal', 'vertical', or 'diagonal'
+blur_type = 'diagonal'                  # 'horizontal', 'vertical', or 'diagonal'
 motion_pixels = 32
 K = 0.01                                # Wiener SNR
 iterations = 15                          # Richardson-Lucy iterations
