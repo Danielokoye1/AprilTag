@@ -8,8 +8,8 @@ from skimage.restoration import richardson_lucy
 from pupil_apriltags import Detector
 
 # define parameters
-folder = 'AprilTag/BlurredAprilTags/'
-comp_image = 'test2.png'
+folder = 'AprilTag/realblur/'
+comp_image = 'test30.jpg'
 true_id = 0
 
 motion_lengths = range(10, 121, 10)
