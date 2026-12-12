@@ -60,9 +60,10 @@ def deblur_image(img_n, sweep_deg, sigma, K):
     psnr_r, ssim_r = eval_image(ref[crop], restored.astype(np.float32)[crop])
 
     # Richardson-Lucy deconvolution
-    kernel = np.ones((blurred_rows, 1), dtype =np.float32) / blurred_rows
-    restoredRL = richardson_lucy(img_pn / 255.0, kernel, num_iter = iterations, clip=False)
-    restoredRL = np.clip(restoredRL, 0, 255)
+    kernel = np.ones((blurred_rows, 1), dtype=np.float32) / blurred_rows
+    restoredRL_polar = richardson_lucy(img_pn / 255.0, kernel, num_iter=iterations, clip=False) * 255.0
+    restoredRL = cv2.warpPolar(restoredRL_polar.astype(np.float32), (width, height), center, max_radius,
+                               flags=flgs + cv2.WARP_INVERSE_MAP)
     restoredRL = np.nan_to_num(restoredRL, nan=255.0)
     restoredRL = np.clip(restoredRL, 0, 255).astype(np.uint8)
 
