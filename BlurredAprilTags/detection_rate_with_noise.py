@@ -11,9 +11,9 @@ folder = 'AprilTag/BlurredAprilTags/'
 motion_lengths = [0, 8, 16, 32, 48, 64, 96, 128]
 blur_types = ['horizontal', 'vertical', 'diagonal', 'opp_diagonal']
 blur_angles = [0, 90, 45, 135]
-K = 0.001
-iterations = 50
-sigma = 15
+K = 0.005
+iterations = 20
+sigma = 20
 
 # Helper Functions
 def make_kernel(motion_pixels, angle):
@@ -148,4 +148,6 @@ plt.legend()
 plt.grid(True)
 
 plt.tight_layout()
+plt.savefig(folder + 'detection_rate_withNoise_' + str(sigma) + '.png',
+            dpi=300, bbox_inches='tight')
 plt.show()

@@ -144,4 +144,6 @@ plt.legend()
 plt.grid(True)
 
 plt.tight_layout()
+plt.savefig(folder + 'detection_rate_noNoise.png',
+            dpi=300, bbox_inches='tight')
 plt.show()
