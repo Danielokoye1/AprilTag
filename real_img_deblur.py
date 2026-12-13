@@ -76,14 +76,10 @@ def search_wiener():
 def search_wiener_parameters(motion_pixels, angle):
     kernel = make_kernel(motion_pixels, angle)
     for K in K_values:
-
         restored = restore_wiener(kernel, K)
-
         for alpha in alpha_values:
-
             test = increase_contrast(restored, alpha)
             tags = detector.detect(test)
-
             # end loop if the corret apriltag is detected
             if any(tag.tag_id == true_id for tag in tags):
                 return test, K, alpha
@@ -95,10 +91,9 @@ def search_wiener_parameters(motion_pixels, angle):
 
 # search for Richardson-Lucy parameters
 def search_rl(motion_pixels, angle):
-
     start = time.perf_counter()
     if motion_pixels is not None:
-        # start with Wiener PSF, then test nearby PSFs
+        # starting with Wiener PSF, then go test nearby PSFs to save time
         candidates = [
             (motion_pixels, angle),
             (motion_pixels, (angle - 5) % 180),
@@ -107,12 +102,10 @@ def search_rl(motion_pixels, angle):
             (motion_pixels + 10, angle)
         ]
     else:
-        # coarse search if Wiener fails
-        candidates = [(m, a)
-                      for m in [30, 60, 90, 120]
+        # back up for search if Wiener fails
+        candidates = [(m, a) for m in [30, 60, 90, 120]
                       for a in range(0, 180, 30)]
     fallback = (None, None, None, None, None)
-
     for motion, blur_angle in candidates:
         if motion not in motion_lengths:
             continue
@@ -188,8 +181,7 @@ print('\nSearching Richardson-Lucy Parameters...')
 
 start_RL = time.perf_counter()
 
-restoredRL, motion_RL, angle_RL, best_iterations, best_RL_alpha = \
-    search_rl(motion_W, angle_W)
+restoredRL, motion_RL, angle_RL, best_iterations, best_RL_alpha = search_rl(motion_W, angle_W)
 
 time_RL = time.perf_counter() - start_RL
 
@@ -244,7 +236,6 @@ ax[0].set_title('Blurred Image\nCorrect ID Detected: '
                 + str(detected_blur))
 
 if restoredW is not None:
-
     ax[1].imshow(restoredW, cmap='gray', vmin=0, vmax=255)
     ax[1].set_title('Wiener Restored (' + str(motion_W) + ' px, '
                     + str(best_K) + ' K)'
@@ -255,16 +246,13 @@ else:
     ax[1].set_title('Wiener Restoration\nNo AprilTag Detected')
 
 if restoredRL is not None:
-
     ax[2].imshow(restoredRL, cmap='gray', vmin=0, vmax=255)
     ax[2].set_title('Richardson-Lucy Restored (' + str(motion_RL) + ' px, '
                     + str(best_iterations) + ' iterations)'
                     + '\nAngle: ' + str(angle_RL)
                     + ', Alpha: ' + str(best_RL_alpha)
                     + '\nCorrect ID Detected: ' + str(detected_RL))
-
 else:
-
     ax[2].set_title('Richardson-Lucy Restoration\nNo AprilTag Detected')
 
 for a in ax:
